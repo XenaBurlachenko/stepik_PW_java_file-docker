@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  test-runner:
+    build: .
+    container_name: playwright-tests
+    volumes:
+      - ./test-results:/app/target/surefire-reports
+    environment:
+      - CI=true
+    command: mvn clean test
